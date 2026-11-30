@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "breast-imaging-workbench"
+version = "0.1.0"
+description = "A responsive desktop workbench for breast imaging model research."
+requires-python = ">=3.10"
+dependencies = ["PySide6>=6.7", "torch>=2.2", "Pillow>=10.0", "numpy>=1.24"]
+
+[project.scripts]
+breast-ui = "app.main:main"
+breast-train = "app.training:main"
+
+[tool.setuptools.packages.find]
+include = ["app*"]

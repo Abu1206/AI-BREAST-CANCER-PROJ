@@ -8,6 +8,8 @@ from app.main_window import MainWindow
 from app.theme import APP_QSS
 
 
+import utils.transport
+import utils.session
 def main() -> int:
     app = QApplication(sys.argv)
     app.setApplicationName("Luma | Imaging Workbench")

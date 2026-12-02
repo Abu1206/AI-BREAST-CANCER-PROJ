@@ -51,6 +51,29 @@ class WorkbenchTests(unittest.TestCase):
             self.assertTrue(analyze_page.run_button.isEnabled())
         window.close()
 
+    def test_choose_image_starts_in_sample_directory(self):
+        page = pages.AnalyzePage()
+        sample_dir = PROJECT_ROOT / "samples" / "ultrasound"
+        with patch.object(pages, "default_sample_directory", return_value=sample_dir):
+            with patch.object(pages.QFileDialog, "getOpenFileName", return_value=("", "")) as dialog:
+                page.choose_image()
+        self.assertEqual(dialog.call_args.args[2], str(sample_dir))
+        page.close()
+
+    def test_matching_mask_is_selected_automatically(self):
+        with tempfile.TemporaryDirectory(prefix=".test-workbench-", dir=PROJECT_ROOT) as temp_dir, \
+             patch.object(pages, "PREPROCESSOR_ACCEPTS_MASK", True):
+            image_path = Path(temp_dir) / "benign_001_image.jpg"
+            mask_path = Path(temp_dir) / "benign_001_mask.jpg"
+            Image.new("RGB", (48, 40), (85, 75, 65)).save(image_path)
+            Image.new("L", (48, 40), 0).save(mask_path)
+            page = pages.AnalyzePage()
+            page.display_image(str(image_path))
+            page._auto_select_matching_mask()
+            self.assertEqual(page.mask_path, str(mask_path))
+            self.assertIn("Automatically selected", page.mask_note.text())
+            page.close()
+
     def test_reference_checkpoint_load_and_predict(self):
         with tempfile.TemporaryDirectory(prefix=".test-workbench-", dir=PROJECT_ROOT) as temp_dir:
             root = Path(temp_dir)

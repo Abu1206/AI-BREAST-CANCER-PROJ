@@ -78,6 +78,20 @@ python -m app.main
 
 Or, after installing the package, use `breast-ui`. The model loads only after selecting **Run inference**. Without a checkpoint, image previews and navigation remain available and the inference view explains the missing model.
 
+## Build a Windows executable
+
+Install the project dependencies and PyInstaller, download the optional BUSI model, then build a self-contained app folder:
+
+```powershell
+python -m pip install -e . pyinstaller
+python -m app.download_model
+.\build_windows.ps1
+```
+
+Run `dist\AI BREAST CANCER PROJ\AI BREAST CANCER PROJ.exe`. Keep the whole `AI BREAST CANCER PROJ` app folder together when copying or sharing it; the app bundles its Python, Qt, PyTorch, and the BUSI checkpoint. Dataset and evaluation files are read from `data` and `results` folders beside the executable. PyInstaller builds for the operating system and Python architecture where it runs.
+
+The build also bundles the attributed demo images under `samples\ultrasound`. **Choose image** opens that folder by default. When **Run inference** is clicked, the app looks in the image's folder for a matching `<stem>_mask` file (for example, `benign_001_image.jpg` pairs with `benign_001_mask.jpg`) and selects it automatically. If none is found, it uses the full image; a mask can also be selected manually.
+
 ## Dataset and evaluation formats
 
 The dataset explorer looks for images under `data/train`, `data/val`, and `data/test`, grouped by class folders. Missing folders are presented as an empty state.

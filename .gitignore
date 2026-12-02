@@ -1,6 +1,115 @@
-.venv/
+# ---------------------------------------------------------------------------
+# Python
+# ---------------------------------------------------------------------------
 __pycache__/
 *.py[cod]
+*$py.class
+*.so
+*.pyd
+.Python
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+.python-version
+
+# Packaging / build metadata
+build/
+dist/
+develop-eggs/
+downloads/
+eggs/
+.eggs/
+sdist/
+wheels/
+*.egg-info/
+*.egg
+.installed.cfg
+MANIFEST
+pip-wheel-metadata/
+
+# PyInstaller
+*.manifest
+*.spec
+
+# ---------------------------------------------------------------------------
+# Project outputs (generated locally)
+# ---------------------------------------------------------------------------
+# Model checkpoints and exported models (run `python -m app.download_model`)
 artifacts/
+# Training datasets
 data/
+# Training / evaluation reports
 results/
+# Local app output: uploaded images, predictions, exports
+outputs/
+exports/
+*.onnx
+*.pt
+*.pth
+*.ckpt
+
+# ---------------------------------------------------------------------------
+# Caches, logs and local state
+# ---------------------------------------------------------------------------
+*.log
+logs/
+.cache/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+.ipynb_checkpoints/
+*.sqlite
+*.sqlite3
+*.db
+# Torch / Hugging Face / MPL caches (when pointed inside the repo)
+.hf/
+torch/
+tensorboard/
+runs/
+lightning_logs/
+matplotlib/
+
+# Environment files (keep the example)
+.env
+.env.*
+!.env.example
+secrets.toml
+*.pem
+*.key
+
+# ---------------------------------------------------------------------------
+# Editors and IDEs
+# ---------------------------------------------------------------------------
+.vscode/
+.idea/
+*.iml
+*.code-workspace
+*.swp
+*.swo
+*~
+
+# ---------------------------------------------------------------------------
+# Operating system files
+# ---------------------------------------------------------------------------
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# ---------------------------------------------------------------------------
+# Local scratch notes (opt-in only)
+# ---------------------------------------------------------------------------
+scratch/
+tmp/
+*.bak

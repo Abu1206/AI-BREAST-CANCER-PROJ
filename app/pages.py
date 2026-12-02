@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 import io
 import os
+import sys
 from pathlib import Path
 
 from PIL import Image
@@ -18,10 +19,36 @@ from app.inference import MODEL_PATH, MODEL_PROFILE, PREPROCESSOR_ACCEPTS_MASK, 
 from app.busi_preprocessing import prepare_busi_image
 from app.widgets import BarChart, ConfusionMatrix, card, heading, muted
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(sys.executable).resolve().parent if getattr(sys, "frozen", False) else Path(__file__).resolve().parents[1]
 IMAGE_EXTENSIONS = {".png", ".jpg", ".jpeg", ".bmp", ".tif", ".tiff", ".webp"}
 ACTIVE_INFERENCE_JOBS: dict[QThread, "InferenceWorker"] = {}
 ACTIVE_INVENTORY_JOBS: dict[QThread, "InventoryWorker"] = {}
+
+
+def default_sample_directory() -> Path:
+    """Find bundled or project-local demo ultrasound images."""
+    bundle_root = Path(getattr(sys, "_MEIPASS", ROOT))
+    candidates = [ROOT / "samples" / "ultrasound", bundle_root / "samples" / "ultrasound"]
+    if getattr(sys, "frozen", False):
+        candidates.append(ROOT.parent.parent / "samples" / "ultrasound")
+    return next((path for path in candidates if path.is_dir()), ROOT)
+
+
+def find_matching_lesion_mask(image_path: str | Path) -> Path | None:
+    """Find a same-folder mask named <stem>_mask or <stem>_image -> <stem>_mask."""
+    image = Path(image_path)
+    stem = image.stem
+    if stem.lower().endswith("_mask"):
+        return None
+    if stem.lower().endswith("_image"):
+        stem = stem[:-6]
+    mask_stem = f"{stem}_mask"
+    extensions = dict.fromkeys((image.suffix, ".png", ".jpg", ".jpeg", ".tif", ".tiff", ".bmp", ".webp"))
+    for extension in extensions:
+        candidate = image.with_name(mask_stem + extension)
+        if candidate.is_file():
+            return candidate
+    return None
 
 
 def _quit_if_idle():
@@ -329,7 +356,10 @@ class AnalyzePage(QWidget):
         self.run_button.clicked.connect(self.run_inference)
 
     def choose_image(self):
-        path, _ = QFileDialog.getOpenFileName(self, "Choose an image", "", "Images (*.png *.jpg *.jpeg *.tif *.tiff *.bmp *.webp)")
+        path, _ = QFileDialog.getOpenFileName(
+            self, "Choose an image", str(default_sample_directory()),
+            "Images (*.png *.jpg *.jpeg *.tif *.tiff *.bmp *.webp)",
+        )
         if not path:
             return
         self.display_image(path)
@@ -338,7 +368,10 @@ class AnalyzePage(QWidget):
         if not self.image_path:
             self.mask_note.setText("Choose an ultrasound image before its lesion mask.")
             return
-        path, _ = QFileDialog.getOpenFileName(self, "Choose a lesion mask", "", "Images (*.png *.jpg *.jpeg *.tif *.tiff *.bmp)")
+        path, _ = QFileDialog.getOpenFileName(
+            self, "Choose a lesion mask", str(Path(self.image_path).parent),
+            "Images (*.png *.jpg *.jpeg *.tif *.tiff *.bmp)",
+        )
         if not path:
             return
         if QPixmap(path).isNull():
@@ -384,6 +417,17 @@ class AnalyzePage(QWidget):
         self.mask_note.setText("No lesion mask selected. The model will process the full image.")
         self._refresh_preprocessing_preview()
         self.run_button.setEnabled(True)
+
+    def _auto_select_matching_mask(self):
+        if not self.image_path or self.mask_path or not PREPROCESSOR_ACCEPTS_MASK:
+            return
+        mask = find_matching_lesion_mask(self.image_path)
+        if mask is None:
+            self.mask_note.setText("No matching lesion mask found. The model will process the full image.")
+            return
+        self.mask_path = str(mask)
+        self.mask_note.setText(f"Automatically selected matching lesion mask: {mask.name}")
+        self._refresh_preprocessing_preview()
 
     @staticmethod
     def _set_preview_pixmap(label: QLabel, pixmap: QPixmap | None):
@@ -435,6 +479,7 @@ class AnalyzePage(QWidget):
     def run_inference(self):
         if not self.image_path or self.thread and self.thread.isRunning():
             return
+        self._auto_select_matching_mask()
         self.run_button.setEnabled(False)
         self.upload.setEnabled(False)
         self.mask_button.setEnabled(False)

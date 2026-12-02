@@ -1,0 +1,92 @@
+[
+  {
+    "class": "benign",
+    "image_id": "benign (1)",
+    "image_file": "benign_001_image.jpg",
+    "mask_file": "benign_001_mask.jpg",
+    "image_width": 562,
+    "image_height": 471,
+    "source": "https://huggingface.co/datasets/MedOtter/BUSI"
+  },
+  {
+    "class": "benign",
+    "image_id": "benign (10)",
+    "image_file": "benign_010_image.jpg",
+    "mask_file": "benign_010_mask.jpg",
+    "image_width": 683,
+    "image_height": 585,
+    "source": "https://huggingface.co/datasets/MedOtter/BUSI"
+  },
+  {
+    "class": "benign",
+    "image_id": "benign (100)",
+    "image_file": "benign_100_image.jpg",
+    "mask_file": "benign_100_mask.jpg",
+    "image_width": 323,
+    "image_height": 473,
+    "source": "https://huggingface.co/datasets/MedOtter/BUSI"
+  },
+  {
+    "class": "benign",
+    "image_id": "benign (101)",
+    "image_file": "benign_101_image.jpg",
+    "mask_file": "benign_101_mask.jpg",
+    "image_width": 563,
+    "image_height": 473,
+    "source": "https://huggingface.co/datasets/MedOtter/BUSI"
+  },
+  {
+    "class": "benign",
+    "image_id": "benign (102)",
+    "image_file": "benign_102_image.jpg",
+    "mask_file": "benign_102_mask.jpg",
+    "image_width": 634,
+    "image_height": 610,
+    "source": "https://huggingface.co/datasets/MedOtter/BUSI"
+  },
+  {
+    "class": "malignant",
+    "image_id": "malignant (1)",
+    "image_file": "malignant_001_image.jpg",
+    "mask_file": "malignant_001_mask.jpg",
+    "image_width": 449,
+    "image_height": 598,
+    "source": "https://huggingface.co/datasets/MedOtter/BUSI"
+  },
+  {
+    "class": "malignant",
+    "image_id": "malignant (10)",
+    "image_file": "malignant_010_image.jpg",
+    "mask_file": "malignant_010_mask.jpg",
+    "image_width": 462,
+    "image_height": 393,
+    "source": "https://huggingface.co/datasets/MedOtter/BUSI"
+  },
+  {
+    "class": "malignant",
+    "image_id": "malignant (100)",
+    "image_file": "malignant_100_image.jpg",
+    "mask_file": "malignant_100_mask.jpg",
+    "image_width": 557,
+    "image_height": 476,
+    "source": "https://huggingface.co/datasets/MedOtter/BUSI"
+  },
+  {
+    "class": "malignant",
+    "image_id": "malignant (101)",
+    "image_file": "malignant_101_image.jpg",
+    "mask_file": "malignant_101_mask.jpg",
+    "image_width": 883,
+    "image_height": 559,
+    "source": "https://huggingface.co/datasets/MedOtter/BUSI"
+  },
+  {
+    "class": "malignant",
+    "image_id": "malignant (102)",
+    "image_file": "malignant_102_image.jpg",
+    "mask_file": "malignant_102_mask.jpg",
+    "image_width": 916,
+    "image_height": 551,
+    "source": "https://huggingface.co/datasets/MedOtter/BUSI"
+  }
+]
